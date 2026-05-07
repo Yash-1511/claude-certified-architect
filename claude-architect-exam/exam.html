@@ -10,6 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ccaf-theme');
+        var prefers = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', saved || prefers);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
 <body>
 
@@ -18,6 +30,10 @@
     <div class="header-right">
       <div id="timer" class="timer-green">90:00</div>
       <button id="btn-submit-header" class="btn-submit-header" style="display:none;" onclick="submitExam()">Submit</button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="icon-light">☀</span>
+        <span class="icon-dark">☾</span>
+      </button>
     </div>
   </header>
 
@@ -58,6 +74,7 @@
 
   </main>
 
+  <script src="js/theme.js"></script>
   <script src="data/sets.js"></script>
   <script src="data/exam-set-1.js"></script>
   <script src="js/exam.js"></script>
