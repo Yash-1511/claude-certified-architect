@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCAF Examination</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="logo">CCAF&nbsp;//&nbsp;Examination Live</span>
+    <div class="header-right">
+      <div id="timer" class="timer-green">90:00</div>
+      <button id="btn-submit-header" class="btn-submit-header" style="display:none;" onclick="submitExam()">Submit</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Question (left column) -->
+    <div class="question-card">
+      <div class="question-meta" id="question-meta">Q.01 / 60 · Domain 1: Agentic Architecture &amp; Orchestration</div>
+      <div class="question-text" id="question-text">Loading question…</div>
+
+      <ul class="options-list" id="options-list">
+        <!-- Options rendered by JS -->
+      </ul>
+    </div>
+
+    <!-- Scenario (right rail, top) -->
+    <div class="scenario-banner expanded" id="scenario-banner">
+      <div class="scenario-banner-header" onclick="toggleScenario()">
+        <span class="scenario-title" id="scenario-title">Loading…</span>
+        <span class="scenario-toggle">▼</span>
+      </div>
+      <div class="scenario-body" id="scenario-body"></div>
+    </div>
+
+    <!-- Progress map (right rail, bottom) -->
+    <div class="progress-section">
+      <div class="progress-bar" id="progress-bar"></div>
+      <div class="progress-counters" id="progress-counters"></div>
+    </div>
+
+    <!-- Action Row (sticky bottom) -->
+    <div class="action-row">
+      <button class="btn btn-secondary" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+      <button class="btn btn-flag" id="btn-flag" onclick="toggleFlag()">⚐ Flag</button>
+      <button class="btn btn-primary" id="btn-next" onclick="navigate(1)">Next →</button>
+      <button class="btn btn-submit-exam" id="btn-submit-exam" style="display:none;" onclick="submitExam()">Submit ✓</button>
+    </div>
+
+  </main>
+
+  <script src="data/sets.js"></script>
+  <script src="data/exam-set-1.js"></script>
+  <script src="js/exam.js"></script>
+
+</body>
+</html>

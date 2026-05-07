@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CCAF Exam Question",
+  "description": "Canonical schema for a single question in a CCAF mock exam set",
+  "type": "object",
+  "required": ["id", "scenario", "scenarioContext", "domain", "domainName", "taskStatement", "question", "options", "correct", "explanation"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "Sequential question number within the exam set (1–60)"
+    },
+    "scenario": {
+      "type": "string",
+      "description": "Short scenario name displayed above each question group"
+    },
+    "scenarioContext": {
+      "type": "string",
+      "minLength": 50,
+      "description": "Full scenario description shown in the collapsible scenario banner"
+    },
+    "domain": {
+      "type": "integer",
+      "enum": [1, 2, 3, 4, 5],
+      "description": "Domain number (1=Agentic Architecture, 2=Tool Design, 3=Claude Code, 4=Prompt Engineering, 5=Context Management)"
+    },
+    "domainName": {
+      "type": "string",
+      "enum": [
+        "Agentic Architecture & Orchestration",
+        "Tool Design & MCP Integration",
+        "Claude Code Config & Workflows",
+        "Prompt Engineering & Structured Output",
+        "Context Management & Reliability"
+      ],
+      "description": "Human-readable domain name"
+    },
+    "taskStatement": {
+      "type": "string",
+      "pattern": "^[1-5]\\.[0-9]+$",
+      "description": "Task statement identifier from the CCAF exam guide (e.g. '1.4')"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 20,
+      "description": "The question text, phrased as a technical scenario question"
+    },
+    "options": {
+      "type": "object",
+      "required": ["A", "B", "C", "D"],
+      "additionalProperties": false,
+      "properties": {
+        "A": { "type": "string", "minLength": 5 },
+        "B": { "type": "string", "minLength": 5 },
+        "C": { "type": "string", "minLength": 5 },
+        "D": { "type": "string", "minLength": 5 }
+      },
+      "description": "Four answer options. Each must be substantive and plausible."
+    },
+    "correct": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D"],
+      "description": "The single correct answer letter"
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 50,
+      "description": "Detailed explanation of why the correct answer is right and why each wrong answer is wrong"
+    }
+  },
+  "examples": [
+    {
+      "id": 1,
+      "scenario": "Customer Support Resolution Agent",
+      "scenarioContext": "You are building a customer support resolution agent using the Claude Agent SDK...",
+      "domain": 1,
+      "domainName": "Agentic Architecture & Orchestration",
+      "taskStatement": "1.4",
+      "question": "Production data shows that in 12% of cases the agent skips get_customer...",
+      "options": {
+        "A": "Add a programmatic prerequisite that blocks lookup_order...",
+        "B": "Enhance the system prompt to state...",
+        "C": "Add few-shot examples showing the agent...",
+        "D": "Implement a routing classifier..."
+      },
+      "correct": "A",
+      "explanation": "When a specific tool sequence is required for critical business logic, programmatic enforcement provides deterministic guarantees..."
+    }
+  ]
+}
